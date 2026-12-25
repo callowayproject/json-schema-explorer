@@ -3,6 +3,9 @@ name: Test
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
 
@@ -26,6 +29,9 @@ jobs:
 
     - name: Install dependencies
       run: uv sync --all-extras --all-groups --dev
+
+    - name: Lint
+      run: uv run ruff check
 
     - name: Run Tests
       run: uv run pytest
