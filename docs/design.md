@@ -142,10 +142,9 @@ Assert on the node table, plus one smoke test that runs `build` and parses the r
 ## Repo contents, CI, and release
 
 - `README.md` (install, usage, screenshot).
-- The template workflows stay.
-  - `test.yaml`: ruff + pytest on Python 3.14. Paths: `json_schema_explorer/**`, `tests/**`, `pyproject.toml`, `.github/workflows/test.yaml`.
-  - `publish-docs-preview.yaml`: `workflow_dispatch` only until a docs site exists.
-- Release uses the existing template flow: on a merged PR, `bump-version` bumps the version and runs `generate-changelog`, then `build-python` builds, publishes to PyPI via trusted publishing, and creates a GitHub release. Registering the PyPI trusted publisher is a manual step.
+- The template workflows stay, except the docs ones: there is no docs site yet.
+  - `test.yaml`: ruff + pytest on Python 3.14. It runs on every pull request, because `Tests passed` becomes a required check.
+- Release uses the existing template flow: on a push to `main`, `bump-version` bumps the version as the release App and runs `generate-changelog`, then starts `build-python`, which builds, publishes to PyPI via trusted publishing, and creates a GitHub release. Registering the PyPI trusted publisher is a manual step.
 
 ## Delivery
 
